@@ -41,7 +41,7 @@ Draft: https://devpost.com/software/steeltutor (started 25 Nov 2026 — a draft 
   builds (see src/lib/appcheck.ts). Production attestation still needs a site key.
 - GitHub repo public with LICENSE: DONE — https://github.com/ahmadishamulayadyakmal/steel-tutor
   (head: App Check commit, 27 Nov).
-- Firebase Hosting: site provisioning in progress via Firebase Console.
+- Firebase Hosting: site provisioned 27 Nov 17:13 — default URL https://fb-ailogic26vrt-3298.web.app (also fb-ailogic26vrt-3298.firebaseapp.com). Dashboard says "Waiting for your first release" — no code deployed yet.
 - **Not verified live yet:** actual Nano/cloud calls, image generation, cloud TTS and
   photo analysis — these need the Chrome Prompt API flag and the Nano download.
   Demo mode is verified working.
