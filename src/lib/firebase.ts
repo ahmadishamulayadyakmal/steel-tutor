@@ -16,6 +16,7 @@
 // Never commit a real firebaseConfig or App Check debug token to a public repo.
 import { initializeApp, type FirebaseApp } from "firebase/app";
 import { getAI, getGenerativeModel, GoogleAIBackend } from "firebase/ai";
+import { initAppCheck } from "./appcheck";
 
 export type AiStatus = "not-configured" | "on-device" | "cloud" | "fallback";
 
@@ -35,7 +36,13 @@ export const isConfigured = Boolean(apiKey && firebaseConfig.projectId && fireba
 let app: FirebaseApp | null = null;
 
 function getApp(): FirebaseApp {
-  if (!app) app = initializeApp(firebaseConfig);
+  if (!app) {
+    app = initializeApp(firebaseConfig);
+    // App Check is enforced for Firebase AI Logic — see src/lib/appcheck.ts.
+    // In dev without a site key this enables the debug-token flow; in
+    // production it uses reCAPTCHA Enterprise when the site key is set.
+    initAppCheck(app);
+  }
   return app;
 }
 
