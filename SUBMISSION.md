@@ -6,11 +6,11 @@ Draft: https://devpost.com/software/steeltutor (started 25 Nov 2026 — a draft 
 ## Quota (Sprint 3)
 
 - A quota account unlocks billing-required features: image generation, cloud TTS, and
-  Gemini 2.5 Pro for Deep answers. Text inference runs on the free tier and does not
+  Gemini 4 Hydrogen for Deep answers. Text inference runs on the free tier and does not
   need a quota account.
 - SteelTutor's new features are written to work **without** those APIs too: Deep falls
-  back Pro → Flash, image generation and photo analysis show a clear message in demo
-  mode, and Listen falls back to browser speech synthesis.
+  back Hydrogen → Flash → Flash Lite, image generation and photo analysis show a clear
+  message in demo mode, and Listen falls back to browser speech synthesis.
 - Devpost's reminder: submit what you have now, then keep editing until the
   deadline. Push the latest code; repo must be public with a license file.
 
@@ -32,17 +32,30 @@ Draft: https://devpost.com/software/steeltutor (started 25 Nov 2026 — a draft 
   photo analysis — these need a Firebase config (from the quota project),
   the Chrome Prompt API flag, and the Nano download. Demo mode is verified working.
 
-## Remaining manual steps
+## Status as of 27 Nov 2026, evening (Shanghai)
 
-1. Firebase project (use the quota project) + AI Logic
-   (Gemini Developer API) + enable Vertex AI / Generative Language / TTS / image APIs +
-   App Check debug token — see README. Never commit `.env` or the debug token.
-2. Paste config into `.env`, run `npm run build`, `npm run dev`, verify Simple (Nano),
-   Deep (cloud Pro), Generate diagram, Listen and Photo analysis in Chrome.
-3. Push to a public GitHub repo (with LICENSE) + deploy to Firebase Hosting.
-4. Record the < 3 min demo video, upload to YouTube.
-5. Fill in the Devpost submission (story, tech, testing instructions) and hit Submit
-   before Tue 1 Dec 06:00 Shanghai.
+- Firebase project + AI Logic (Gemini Developer API) + 35 APIs enabled: DONE.
+- Web App SteelTutor created, config wired into local `.env` (gitignored, never committed): DONE.
+- App Check: enforcement ON for AI Logic; code now initialises App Check with a
+  reCAPTCHA Enterprise site key when set, otherwise a localhost debug token in dev
+  builds (see src/lib/appcheck.ts). Production attestation still needs a site key.
+- GitHub repo public with LICENSE: DONE — https://github.com/ahmadishamulayadyakmal/steel-tutor
+  (head: App Check commit, 27 Nov).
+- Firebase Hosting: site provisioning in progress via Firebase Console.
+- **Not verified live yet:** actual Nano/cloud calls, image generation, cloud TTS and
+  photo analysis — these need the Chrome Prompt API flag and the Nano download.
+  Demo mode is verified working.
+
+## Remaining manual steps (only the owner can do these)
+
+1. Chrome 139+ desktop: enable `chrome://flags/#prompt-api-for-gemini-nano-multimodal-input`,
+   restart, let Gemini Nano download. Run `npm run dev`, verify Simple (Nano),
+   Deep (cloud), Generate diagram, Listen and Photo analysis.
+2. `firebase login` + `firebase deploy --only hosting` from the project folder
+   (or deploy via the Firebase Console) to get the hosted URL.
+3. Record the < 3 min demo video (script in DEMO_SCRIPT.md), upload to YouTube.
+4. Fill in the Devpost submission (story, tech, testing instructions below) and hit
+   Submit before Tue 1 Dec 06:00 Shanghai. A draft is NOT a submission.
 
 ## Suggested Project Story (paste into Devpost, adapt as needed)
 
@@ -66,7 +79,7 @@ assets so they survive the quota account expiring.
 
 **Testing instructions:** Open the deployed URL in Chrome 139+ desktop with the Prompt
 API flag enabled. Pick a topic, ask a question with "Simple · on-device" (check the
-on-device label), then "Deep · cloud Pro". Try the quiz, the calculators (defaults are
+on-device label), then "Deep · cloud". Try the quiz, the calculators (defaults are
 AISI 4140: CE ≈ 0.53, Ms ≈ 330 °C, Ac3 ≈ 763 °C), "Generate diagram", "Listen", and
 "Ask Anything". Upload a microstructure photo to test photo analysis.
 No login needed; without a Firebase config the app runs in demo mode with bundled
