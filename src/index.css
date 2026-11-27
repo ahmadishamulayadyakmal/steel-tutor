@@ -1,0 +1,54 @@
+:root {
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  color: #1f2937;
+  background: #f4f1ea;
+  line-height: 1.5;
+}
+body { margin: 0; }
+.page { max-width: 880px; margin: 0 auto; padding: 24px 16px 48px; }
+header h1 { margin: 0; font-size: 2.4rem; color: #7c2d12; }
+.tagline { color: #4b5563; margin: 4px 0 8px; }
+.status { font-size: 0.9rem; background: #fff; border: 1px solid #e5ddd0; border-radius: 8px; padding: 8px 12px; }
+.topics { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
+.topics button {
+  border: 1px solid #d6cfc0; background: #fff; border-radius: 8px;
+  padding: 8px 12px; cursor: pointer; text-align: left; font-size: 0.95rem;
+}
+.topics button.active { background: #7c2d12; color: #fff; border-color: #7c2d12; }
+.topics .group { display: block; font-size: 0.72rem; opacity: 0.75; }
+.card { background: #fff; border: 1px solid #e5ddd0; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+.card h2 { margin-top: 0; color: #1f2937; }
+.oneliner { font-style: italic; color: #6b7280; }
+.ask-label { display: block; font-weight: 600; margin-top: 16px; }
+.ask-row { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+.ask-row input { flex: 1; min-width: 220px; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 1rem; }
+button { cursor: pointer; }
+.ask-row button, .why button {
+  background: #1e3a5f; color: #fff; border: none; border-radius: 8px; padding: 10px 14px; font-size: 0.95rem;
+}
+.ask-row button:disabled { opacity: 0.5; cursor: default; }
+.ran-on { font-size: 0.85rem; color: #6b7280; }
+.answer { white-space: pre-wrap; background: #f9f7f2; border-left: 4px solid #c2410c; padding: 12px; border-radius: 0 8px 8px 0; }
+.score { color: #6b7280; font-size: 0.9rem; }
+.quiz-q { font-weight: 600; font-size: 1.1rem; }
+.options { display: grid; gap: 8px; margin-top: 12px; }
+.options button { text-align: left; padding: 10px 12px; border: 1px solid #d1d5db; background: #fff; border-radius: 8px; font-size: 1rem; }
+.options button.correct { background: #dcfce7; border-color: #16a34a; }
+.options button.wrong { background: #fee2e2; border-color: #dc2626; }
+.options button.dim { opacity: 0.55; }
+.why { margin-top: 12px; }
+footer { color: #6b7280; font-size: 0.9rem; }
+.progress { margin-top: 12px; font-size: 0.9rem; }
+.progress-bar { height: 10px; background: #e5ddd0; border-radius: 6px; margin-top: 6px; overflow: hidden; }
+.progress-fill { height: 100%; background: #c2410c; border-radius: 6px; transition: width 0.3s; }
+.diagram { margin-top: 16px; }
+.diagram figure, figure { margin: 12px 0 0; }
+.diagram img, .photo-preview { max-width: 100%; border-radius: 8px; border: 1px solid #e5ddd0; }
+.diagram figcaption { font-size: 0.85rem; color: #6b7280; margin-top: 4px; }
+.error { color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 10px 12px; }
+.calc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-top: 12px; }
+.calc-field { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 0.9rem; }
+.calc-field input { padding: 8px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 1rem; }
+.calc-results { margin-top: 14px; background: #f9f7f2; border-left: 4px solid #1e3a5f; padding: 12px; border-radius: 0 8px 8px 0; }
+.calc-results p { margin: 6px 0; }
+input[type="file"] { margin-top: 8px; }
