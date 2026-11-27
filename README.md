@@ -17,7 +17,7 @@ Submission deadline: **Mon 30 Nov 2026, 14:00 PT = Tue 1 Dec 2026, 06:00 Shangha
 - **Ask Anything:** a free-form question box for any metallurgy question, not just the
   selected topic — Simple (on-device) or Deep (cloud Pro).
 - **Generate diagram:** per-topic image generation via Firebase AI Logic
-  (`gemini-2.5-flash-image`). Labelled "Cloud · Imagen / Gemini image". Needs a Firebase
+  (`gemini-nano-banana-2.1`). Labelled "Cloud · Imagen / Gemini image". Needs a Firebase
   config and image generation enabled on the quota project.
 - **Listen:** reads the current answer aloud — cloud Gemini TTS first, browser speech
   synthesis fallback. Always has a Stop button.
@@ -98,8 +98,11 @@ Record with OBS Studio, light edit in CapCut/Clipchamp, upload to YouTube (publi
 
 ## Tech
 
+> Note (27 Nov 2026): Gemini 2.5 models are deprecated/shut down — this project uses current models only (see below).
+
+
 Vite + React 19 + TypeScript, `firebase/ai` (Firebase AI Logic, `GoogleAIBackend`,
-`mode: "prefer_on_device"` for Nano, cloud `gemini-2.5-pro` with `gemini-2.5-flash`
-fallback for Deep, `gemini-2.5-flash-image` for diagrams, `gemini-2.5-flash-preview-tts`
-for Listen with browser speech-synthesis fallback). Calculators are pure TypeScript
+`mode: "prefer_on_device"` for Nano, cloud `gemini-4-hydrogen` with `gemini-3.8-flash`
+/ `gemini-3.5-flash-lite` fallback for Deep, `gemini-nano-banana-2.1` for diagrams,
+`gemini-3.8-flash-tts` for Listen with browser speech-synthesis fallback). Calculators are pure TypeScript
 in `src/lib/calculators.ts`, tested by `scripts/check-calculators.ts`.

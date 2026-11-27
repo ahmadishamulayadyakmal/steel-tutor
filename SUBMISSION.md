@@ -18,13 +18,14 @@ Draft: https://devpost.com/software/steeltutor (started 25 Nov 2026 — a draft 
 
 - Topics 6 → 12: added Coke Making, Direct Reduced Iron (DRI), Electric Arc Furnace
   (EAF), Continuous Casting, Corrosion, Fatigue — each with key facts and a 2-question quiz.
-- Deep (cloud) now tries Gemini 2.5 Pro first, falls back to Gemini 2.5 Flash.
-- Image generation (`gemini-2.5-flash-image`) per topic, labelled "Cloud · Imagen / Gemini image".
+- Deep (cloud) now tries Gemini 4 Hydrogen first, falls back to Gemini 3.8 Flash, then 3.5 Flash Lite.
+- Image generation (`gemini-nano-banana-2.1`) per topic, labelled "Cloud · Imagen / Gemini image".
 - Listen (TTS): cloud Gemini TTS first, browser speech synthesis fallback.
 - Ask Anything: free-form metallurgy questions, Simple or Deep.
 - Photo analysis: upload a microstructure/process photo, multimodal description.
 - Calculators (tested): Carbon Equivalent (IIW), Ms and Ac3 (Andrews) — `npm run test:calc`.
 - Progress: topics visited + total quiz score in localStorage, with a progress bar.
+- Model update (27 Nov 2026): Gemini 2.5 models are deprecated/shut down (from 1 Dec 2026 requests auto-route to newer models) — code now uses gemini-4-hydrogen / 3.8-flash / 3.5-flash-lite, gemini-nano-banana-2.1 for images, gemini-3.8-flash-tts for Listen.
 - Build verified: `npm run build` passes, `npm run lint` 0 warnings / 0 errors,
   `npm run test:calc` 8/8 checks pass, preview serves HTTP 200.
 - **Not verified live yet:** actual Nano/cloud calls, image generation, cloud TTS and
@@ -52,11 +53,11 @@ performance), each with key facts and a quiz; Ask Anything for any metallurgy qu
 per-topic diagram generation; Listen (spoken answers); photo analysis for
 microstructures; and tested steel calculators (Carbon Equivalent, Ms, Ac3) with
 weldability guidance. Simple answers run on-device via Gemini Nano; Deep answers use
-cloud Gemini 2.5 Pro. Progress (topics visited, quiz score) is tracked locally.
+cloud Gemini 4 Hydrogen. Progress (topics visited, quiz score) is tracked locally.
 **How it was built:** Vite + React + TypeScript, Firebase AI Logic (`firebase/ai`,
 Gemini Developer API backend, `prefer_on_device` hybrid mode), App Check. Deep tries
-Gemini 2.5 Pro first, then Flash; image generation uses `gemini-2.5-flash-image`; TTS
-uses Gemini TTS with a browser speech fallback.
+Gemini 4 Hydrogen first, then 3.8 Flash / 3.5 Flash Lite; image generation uses
+`gemini-nano-banana-2.1`; TTS uses Gemini 3.8 Flash TTS with a browser speech fallback.
 **Challenges:** Making the hybrid behaviour visible and honest (the UI labels where each
 answer ran), keeping the app useful offline without a quota account, and making every
 billing-required feature degrade gracefully instead of faking a result.

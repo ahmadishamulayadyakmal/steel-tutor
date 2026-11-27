@@ -49,10 +49,11 @@ export async function speakText(text: string): Promise<TtsResult> {
   if (!clean) throw new Error("Nothing to speak — the answer is empty.");
 
   if (isConfigured) {
+    for (const ttsModel of ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]) {
     try {
       const ai = getAIInstance();
       const model = getGenerativeModel(ai, {
-        model: "gemini-2.5-flash-preview-tts",
+        model: ttsModel,
         generationConfig: {
           responseModalities: [ResponseModality.AUDIO],
           speechConfig: {
@@ -77,9 +78,11 @@ export async function speakText(text: string): Promise<TtsResult> {
           return { source: "cloud-tts", audioUrl: url, note: "Spoken with cloud Gemini TTS (Kore voice)." };
         }
       }
-      // Cloud TTS answered but in an unplayable format — fall back, don't fail.
+      // Cloud TTS answered but in an unplayable format — try the next model.
     } catch {
-      // Fall through to browser TTS below.
+      // Try the next TTS model, then fall through to browser TTS below.
+      continue;
+    }
     }
   }
   return speakWithBrowser(clean);

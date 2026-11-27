@@ -13,7 +13,7 @@ export interface GeneratedImage {
   model: string;
 }
 
-const IMAGE_MODELS = ["gemini-2.5-flash-image", "gemini-2.0-flash-preview-image-generation"];
+const IMAGE_MODELS = ["gemini-nano-banana-2.1", "gemini-3.1-flash-image", "gemini-3-pro-image"];
 
 /**
  * Generate a clean technical-diagram illustration for a topic.

@@ -3,8 +3,9 @@
 // Hybrid design (the hackathon's point):
 //  - "Simple" explanations prefer on-device Gemini Nano (mode: "prefer_on_device").
 //    Runs in Chrome 139+ on desktop with the Prompt API flag enabled; no billing.
-//  - "Deep" explanations try cloud Gemini 2.5 Pro first, falling back to
-//    Gemini 2.5 Flash (Gemini Developer API backend).
+//  - "Deep" explanations try cloud Gemini 4 Hydrogen first, falling back to
+//    Gemini 3.8 Flash, then 3.5 Flash Lite (Gemini Developer API backend).
+//    NOTE (27 Nov 2026): Gemini 2.5 models are deprecated/shut down — do not use them.
 //    Free tier covers text inference; a Sprint 3 quota account is only needed
 //    for billing-required features (image generation, TTS, ...).
 //
@@ -58,7 +59,7 @@ export async function checkOnDevice(): Promise<boolean> {
 
 /**
  * Ask for an explanation. `simple` prefers on-device Nano; `deep` tries cloud
- * Gemini 2.5 Pro first, falling back to Gemini 2.5 Flash.
+ * Gemini 4 Hydrogen first, falling back to Gemini 3.8 Flash, then 3.5 Flash Lite.
  * Returns the text plus where it actually ran, so the UI can show it honestly.
  */
 export async function explain(
@@ -78,15 +79,15 @@ export async function explain(
   // Simple: try on-device Nano first, fall back to cloud Flash if Nano is unavailable.
   if (simple) {
     try {
-      const nano = getGenerativeModel(ai, { model: "gemini-2.5-flash", mode: "prefer_on_device" });
+      const nano = getGenerativeModel(ai, { model: "gemini-3.8-flash", mode: "prefer_on_device" });
       const res = await nano.generateContent(prompt);
       return { text: res.response.text(), ranOn: "on-device", model: "Gemini Nano" };
     } catch {
       // fall through to cloud
     }
   }
-  // Deep: Pro first (quota project), Flash fallback (free tier).
-  const deepModels = ["gemini-2.5-pro", "gemini-2.5-flash"];
+  // Deep: flagship first, then fast, then lite (all current, billing not required for Flash/Lite).
+  const deepModels = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.5-flash-lite"];
   for (const modelName of deepModels) {
     try {
       const cloud = getGenerativeModel(ai, { model: modelName });
@@ -122,8 +123,8 @@ export async function analyzePhoto(
     "a student look for next? If the photo is not a metallurgy photo, say so plainly.";
   // Prefer on-device (multimodal Nano in Chrome), fall back to cloud.
   const attempts: Array<{ model: string; mode?: "prefer_on_device" }> = [
-    { model: "gemini-2.5-flash", mode: "prefer_on_device" },
-    { model: "gemini-2.5-flash" },
+    { model: "gemini-3.8-flash", mode: "prefer_on_device" },
+    { model: "gemini-3.8-flash" },
   ];
   let lastError: unknown = null;
   for (const attempt of attempts) {
