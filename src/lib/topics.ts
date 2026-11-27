@@ -1,5 +1,5 @@
 // SteelTutor topic content — bundled so the app works offline / without AI.
-// Facts here are the same ones from Ahmad's metallurgy series (Ironmaking first).
+// Facts here are from the metallurgy series (Ironmaking first).
 export interface QuizQuestion {
   q: string;
   options: string[];

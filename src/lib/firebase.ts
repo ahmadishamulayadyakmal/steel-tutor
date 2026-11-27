@@ -5,9 +5,8 @@
 //    Runs in Chrome 139+ on desktop with the Prompt API flag enabled; no billing.
 //  - "Deep" explanations try cloud Gemini 2.5 Pro first, falling back to
 //    Gemini 2.5 Flash (Gemini Developer API backend).
-//    Free tier covers text inference; the Sprint 3 quota account (project
-//    fb-ailogic26vrt-3298) is only needed for billing-required features
-//    (image generation, TTS, ...).
+//    Free tier covers text inference; a Sprint 3 quota account is only needed
+//    for billing-required features (image generation, TTS, ...).
 //
 // The app works WITHOUT a Firebase config: explanations fall back to the bundled
 // topic summaries in src/lib/topics.ts, and the quiz is fully local. Add your

@@ -9,7 +9,7 @@ Submission deadline: **Mon 30 Nov 2026, 14:00 PT = Tue 1 Dec 2026, 06:00 Shangha
 
 ## What it does
 
-- 12 topics from Ahmad's metallurgy series: Sintering, Pelletizing, Blast Furnace, Coke
+- 12 topics from the metallurgy series: Sintering, Pelletizing, Blast Furnace, Coke
   Making, Direct Reduced Iron (DRI), Basic Oxygen Furnace, Electric Arc Furnace,
   Continuous Casting, Iron–Carbon Diagram, Quenching & Tempering, Corrosion, Fatigue.
 - Each topic: key facts, a "Simple · on-device" explanation, a "Deep · cloud Pro"
@@ -35,34 +35,29 @@ Submission deadline: **Mon 30 Nov 2026, 14:00 PT = Tue 1 Dec 2026, 06:00 Shangha
   Demo mode never fakes a live result: image generation, photo analysis and Ask Anything
   show a clear "needs Firebase config" message instead.
 
-## Quota account (Sprint 3) — received Fri 27 Nov 2026
+## Quota account (Sprint 3)
 
-- Google Cloud project **"Firebase AI Logic 3-3298"**, Project ID `fb-ailogic26vrt-3298`,
-  Project number 188731564157. Valid about 4 days from Fri 27 Nov, for this project only.
 - Text inference runs on the Firebase AI Logic **free tier** (Gemini Developer API backend,
-  no billing) and does not need the quota account.
-- The quota account unlocks billing-required features: image generation, cloud TTS, and
-  Gemini 2.5 Pro for Deep answers. Console check 27 Nov 16:36 (read-only): 30 APIs enabled,
-  including Gemini for Google Cloud; Vertex AI, Generative Language API, Firebase AI
-  Logic/Management, Cloud Text-to-Speech and image-generation APIs were **not** enabled yet
-  and must be enabled before those features work live. See `SUBMISSION.md`.
-- Because the account expires around the submission deadline, generate any images/audio
+  no billing) and does not need a quota account.
+- A quota account unlocks billing-required features: image generation, cloud TTS, and
+  Gemini 2.5 Pro for Deep answers. Those APIs must be enabled on the Firebase project
+  before those features work live.
+- Because a quota account expires around the submission deadline, generate any images/audio
   you want to keep **now** and save them as files in the repo — do not rely on live quota
   after the deadline.
 
-## Setup (manual steps — only Ahmad can do these)
+## Setup (manual steps)
 
 1. **Chrome (desktop, Windows), v139+.** Update at `chrome://settings/help`.
 2. Enable the flag `chrome://flags/#prompt-api-for-gemini-nano-multimodal-input` → Enabled,
    restart Chrome, let Gemini Nano download once. Test in DevTools console:
    `await LanguageModel.availability()` — expect `"available"`.
-3. **Firebase Console** (same Google account as Devpost: `ishamulayadyakmal@gmail.com`):
+3. **Firebase Console** (the same Google account as Devpost):
    create a project → **Firebase AI Logic** → choose **Gemini Developer API**
    (not Vertex AI) → enable **App Check** and take a debug token for localhost
    (do **not** commit the debug token) → Add a Web App and copy its config.
 4. Copy `.env.example` to `.env` and paste the web-app config values.
-5. **VPN stays on, one stable server** (e.g. Singapore) for the whole Firebase/Devpost
-   session — Google is blocked in China; do not switch servers mid-flow.
+5. Use a stable connection for the whole Firebase/Devpost session — do not switch networks mid-flow.
 
 ## Run it
 

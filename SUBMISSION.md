@@ -3,22 +3,15 @@
 Deadline: **Mon 30 Nov 2026 14:00 PT = Tue 1 Dec 2026 06:00 Shanghai**
 Draft: https://devpost.com/software/steeltutor (started 25 Nov 2026 — a draft is NOT a submission)
 
-## Quota (Sprint 3) — status as of Fri 27 Nov 2026, 16:31 Shanghai
+## Quota (Sprint 3)
 
-- **Account received.** Google Cloud project "Firebase AI Logic 3-3298", Project ID
-  `fb-ailogic26vrt-3298`, Project number 188731564157. Valid about 4 days from Fri 27 Nov,
-  for this project only. (Whether the Didit check was completed before the Thu 26 Nov
-  02:00 deadline was never confirmed in chat — the account arrived anyway.)
-- Console check 27 Nov 16:36 (read-only, nothing changed): 30 APIs enabled, including
-  Gemini for Google Cloud API (only one with traffic: 1 request, 0 errors) and Gemini
-  Cloud Assist, plus BigQuery and Cloud Storage. **Not enabled:** Vertex AI, Generative
-  Language API (Gemini API), Firebase AI Logic/Management, Cloud Text-to-Speech, any
-  image-generation API, Cloud Run. Billing enabled, linked to "TI Cloud -> Operations ->
-  DevRel (low reputation)"; quotas 0% usage. Ahmad agreed to enable the needed APIs.
+- A quota account unlocks billing-required features: image generation, cloud TTS, and
+  Gemini 2.5 Pro for Deep answers. Text inference runs on the free tier and does not
+  need a quota account.
 - SteelTutor's new features are written to work **without** those APIs too: Deep falls
   back Pro → Flash, image generation and photo analysis show a clear message in demo
   mode, and Listen falls back to browser speech synthesis.
-- Devpost's reminder (25 Nov): submit what you have now, then keep editing until the
+- Devpost's reminder: submit what you have now, then keep editing until the
   deadline. Push the latest code; repo must be public with a license file.
 
 ## What changed in the advanced version (27 Nov 2026)
@@ -35,12 +28,12 @@ Draft: https://devpost.com/software/steeltutor (started 25 Nov 2026 — a draft 
 - Build verified: `npm run build` passes, `npm run lint` 0 warnings / 0 errors,
   `npm run test:calc` 8/8 checks pass, preview serves HTTP 200.
 - **Not verified live yet:** actual Nano/cloud calls, image generation, cloud TTS and
-  photo analysis — these need Ahmad's Firebase config (from the Sprint 3 project),
+  photo analysis — these need a Firebase config (from the quota project),
   the Chrome Prompt API flag, and the Nano download. Demo mode is verified working.
 
-## Remaining manual steps (Ahmad)
+## Remaining manual steps
 
-1. Firebase project (use the Sprint 3 project `fb-ailogic26vrt-3298`) + AI Logic
+1. Firebase project (use the quota project) + AI Logic
    (Gemini Developer API) + enable Vertex AI / Generative Language / TTS / image APIs +
    App Check debug token — see README. Never commit `.env` or the debug token.
 2. Paste config into `.env`, run `npm run build`, `npm run dev`, verify Simple (Nano),

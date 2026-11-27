@@ -530,8 +530,7 @@ export default function App() {
 
       <footer>
         <p>
-          Free tier covers text inference — no quota account needed for that. The Sprint 3 quota
-          project (fb-ailogic26vrt-3298) unlocks billing-required features: image generation, cloud
+          Free tier covers text inference — no quota account needed for that. The Sprint 3 quota account unlocks billing-required features: image generation, cloud
           TTS and Gemini 2.5 Pro for Deep answers. When those are unavailable the app falls back to
           bundled summaries, browser speech, or a clear message — it never fakes a result.
         </p>

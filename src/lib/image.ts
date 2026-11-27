@@ -1,9 +1,9 @@
-// Image generation via Firebase AI Logic — billing-required, needs the
-// Sprint 3 quota project (fb-ailogic26vrt-3298) with image generation enabled.
+// Image generation via Firebase AI Logic — billing-required, needs a
+// quota project with image generation enabled.
 // Works only when Firebase is configured; otherwise callers get a clear
 // error (never a fake image). Generated images should be saved as files in
-// the repo, not regenerated on every page load — the quota account expires
-// about 4 days after Fri 27 Nov 2026.
+// the repo, not regenerated on every page load — a quota account expires
+// around the submission deadline.
 import { getGenerativeModel, ResponseModality } from "firebase/ai";
 import { getAIInstance, isConfigured } from "./firebase";
 
