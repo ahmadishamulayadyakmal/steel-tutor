@@ -1,0 +1,22 @@
+TESTS_DONE
+
+Added
+- scripts/check-progress.ts: 9 checks, no new dependencies, no network.
+  progress.ts: defaults, save/load round-trip, corrupt JSON, unknown/duplicate/non-string ids dropped,
+  non-number counters -> 0, blocked localStorage never throws.
+  Quiz data: unique topic ids, every topic has a quiz, every answer index is in range, options distinct, q/why non-empty.
+- package.json scripts: test:progress, test:all (= test:calc + test:progress). test:calc unchanged.
+- .github/workflows/ci.yml: npm ci, lint, tsc -p tsconfig.app.json --noEmit, test:all, build (push to main + PRs).
+
+Results (local, Node 26)
+- npm run lint                          0 warnings, 0 errors
+- npx tsc -p tsconfig.app.json --noEmit exit 0
+- npm run test:all                      8 calculator + 9 progress/quiz checks passed
+- npx vite build --outDir $env:TEMP\st-build   built OK (dist untouched)
+
+Notes / findings (src not edited)
+- Quiz scoring is inline in src/components/QuizCard.tsx and src/App.tsx (React state), not a pure function,
+  so only the data it relies on (answer index) is tested. Extracting a pure scoring function would allow real tests.
+- src/lib/progress.ts imports "./topics" without ".ts"; plain Node cannot resolve it. The test installs a small
+  resolver hook (module.registerHooks) to cope. No bug in progress.ts logic found.
+- CI uses `npm run build` (tsc -b && vite build) and Node 24; CI not run on GitHub.

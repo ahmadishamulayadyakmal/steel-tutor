@@ -1,0 +1,20 @@
+DOCS_DONE
+
+Garbled characters: NOT real corruption. README.md, SUBMISSION.md, DEMO_SCRIPT.md and
+scripts/check-calculators.ts are valid UTF-8 without BOM, with no U+FFFD and no stray "?"
+bytes (checked by byte scan and strict UTF-8 decode). The "?" marks were console encoding
+only. No encoding fix was needed; no file was re-encoded.
+
+Changed:
+- README.md: added bullets for interactive simulations (12 labs, discovery challenge, +25 XP,
+  simplified models, no AI), TopicPathNav (4 stages, visited/lab/mastered badges, Prev/Next),
+  and XP/progress (10 per visited topic, 25 per lab, 15 per correct answer; localStorage).
+- SUBMISSION.md: added the same two features to the changes list, the Project Story
+  "What it does", and the testing instructions.
+Not changed: DEMO_SCRIPT.md, scripts/check-calculators.ts.
+No claim added about deployment or live AI being verified.
+
+Verified: npm run lint -> 0 warnings, 0 errors. npm run test:calc -> all 8 checks passed.
+No git commit or push was run.
+Not checked: UI in a browser. Note: src/components/TopicPathNav.tsx and
+simulations/SimulationWrapper.tsx are NOT mine; they were not edited.
