@@ -5,7 +5,7 @@
 // when nothing is available — returns a clear error instead.
 
 import { getGenerativeModel, ResponseModality } from "firebase/ai";
-import { getAIInstance, isConfigured } from "./firebase";
+import { describeError, getAIInstance, isConfigured } from "./firebase";
 
 export type TtsSource = "cloud-tts" | "browser-tts";
 export interface TtsResult {
@@ -48,6 +48,7 @@ export async function speakText(text: string): Promise<TtsResult> {
   const clean = text.replace(/\s+/g, " ").trim().slice(0, 2000);
   if (!clean) throw new Error("Nothing to speak — the answer is empty.");
 
+  let cloudIssue = isConfigured ? "" : "no Firebase config";
   if (isConfigured) {
     for (const ttsModel of ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]) {
     try {
@@ -79,11 +80,14 @@ export async function speakText(text: string): Promise<TtsResult> {
         }
       }
       // Cloud TTS answered but in an unplayable format — try the next model.
-    } catch {
+      cloudIssue = `cloud TTS returned no playable audio from ${ttsModel}`;
+    } catch (e) {
       // Try the next TTS model, then fall through to browser TTS below.
+      cloudIssue = `cloud TTS unavailable: ${describeError(e)}`;
       continue;
     }
     }
   }
-  return speakWithBrowser(clean);
+  const res = speakWithBrowser(clean);
+  return cloudIssue ? { ...res, note: `${res.note} (${cloudIssue})` } : res;
 }

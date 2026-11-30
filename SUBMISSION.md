@@ -19,6 +19,13 @@ Draft: https://devpost.com/software/steeltutor (started 25 Nov 2026 — a draft 
 - Topics 6 → 12: added Coke Making, Direct Reduced Iron (DRI), Electric Arc Furnace
   (EAF), Continuous Casting, Corrosion, Fatigue — each with key facts and a 2-question quiz.
 - Deep (cloud) now tries Gemini 4 Hydrogen first, falls back to Gemini 3.8 Flash, then 3.5 Flash Lite.
+- Interactive simulations: every one of the 12 topics has a hands-on lab
+  (`src/components/simulations/`) with controls, live readouts and a "Discovery Challenge";
+  meeting the challenge marks the lab solved (+25 XP). They are simplified teaching models
+  that run in the browser with no AI or network.
+- Topic path navigation (`TopicPathNav`): a 4-stage learning pathway (Ironmaking,
+  Steelmaking, Structure & Heat, Performance) with per-topic badges for visited, lab solved
+  and quiz mastered, plus Prev/Next on the topic card.
 - Image generation (`gemini-nano-banana-2.1`) per topic, labelled "Cloud · Imagen / Gemini image".
 - Listen (TTS): cloud Gemini TTS first, browser speech synthesis fallback.
 - Ask Anything: free-form metallurgy questions, Simple or Deep.
@@ -62,7 +69,8 @@ Draft: https://devpost.com/software/steeltutor (started 25 Nov 2026 — a draft 
 **Inspiration:** Metallurgy students face dense textbooks and phase diagrams with no one
 to ask. SteelTutor answers in plain English, on the device when possible.
 **What it does:** Twelve core topics (ironmaking, steelmaking, heat treatment and
-performance), each with key facts and a quiz; Ask Anything for any metallurgy question;
+performance), each with key facts, a quiz and an interactive simulation lab with a discovery
+challenge, linked by a learning-pathway navigator; Ask Anything for any metallurgy question;
 per-topic diagram generation; Listen (spoken answers); photo analysis for
 microstructures; and tested steel calculators (Carbon Equivalent, Ms, Ac3) with
 weldability guidance. Simple answers run on-device via Gemini Nano; Deep answers use
@@ -79,7 +87,8 @@ assets so they survive the quota account expiring.
 
 **Testing instructions:** Open the deployed URL in Chrome 139+ desktop with the Prompt
 API flag enabled. Pick a topic, ask a question with "Simple · on-device" (check the
-on-device label), then "Deep · cloud". Try the quiz, the calculators (defaults are
+on-device label), then "Deep · cloud". Try the lab on each topic page (adjust the controls until the challenge is solved), the
+pathway bar, the quiz, the calculators (defaults are
 AISI 4140: CE ≈ 0.53, Ms ≈ 330 °C, Ac3 ≈ 763 °C), "Generate diagram", "Listen", and
 "Ask Anything". Upload a microstructure photo to test photo analysis.
 No login needed; without a Firebase config the app runs in demo mode with bundled

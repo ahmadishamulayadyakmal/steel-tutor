@@ -1,7 +1,7 @@
 # SteelTutor — #BuildHybridAI 2026
 
 A Chrome web app that teaches metallurgy with a hybrid AI design: **Gemini Nano on-device**
-for simple explanations and a quiz, **cloud Gemini 2.5 Pro** (Flash fallback) for deeper
+for simple explanations and a quiz, **cloud Gemini 4 Hydrogen** (3.8 Flash / 3.5 Flash Lite fallback) for deeper
 explanations — all through **Firebase AI Logic**. One page, no backend, no login.
 
 Devpost draft: https://devpost.com/software/steeltutor
@@ -12,10 +12,24 @@ Submission deadline: **Mon 30 Nov 2026, 14:00 PT = Tue 1 Dec 2026, 06:00 Shangha
 - 12 topics from the metallurgy series: Sintering, Pelletizing, Blast Furnace, Coke
   Making, Direct Reduced Iron (DRI), Basic Oxygen Furnace, Electric Arc Furnace,
   Continuous Casting, Iron–Carbon Diagram, Quenching & Tempering, Corrosion, Fatigue.
-- Each topic: key facts, a "Simple · on-device" explanation, a "Deep · cloud Pro"
+- Each topic: key facts, a "Simple · on-device" explanation, a "Deep · cloud"
   explanation, and a 2-question quiz with explanations (fully local, works offline).
+- **Interactive simulations (one per topic, 12 total):** each topic page shows a
+  hands-on lab (`src/components/simulations/`) with sliders/toggles/clicks, live readouts
+  and a "Discovery Challenge" (for example: reach a sinter peak of 1,300-1,480 C, decarburize
+  BOF steel below 0.40% C, keep the continuous-casting mould-exit shell at 14 mm or more).
+  When the challenge condition is met the lab is marked solved (+25 XP). Play/Pause and
+  Reset are shown on labs that animate. The simulations are simplified teaching models
+  in the browser, not process-accurate simulators, and use no AI or network.
+- **Topic path navigation (`TopicPathNav`):** a "Metallurgy Learning Pathway" bar above
+  the lesson groups the 12 topics into 4 stages (Ironmaking, Steelmaking, Structure & Heat,
+  Performance). Click a topic to open it. Each topic shows badges: visited, lab solved,
+  quiz mastered. Prev/Next buttons on the topic card step through the topics in order.
+- **XP and progress:** the header shows XP (10 per visited topic, 25 per solved lab, 15 per
+  correct quiz answer) and labs solved out of 12. Visited topics, solved labs, mastered
+  quizzes and quiz totals are kept in localStorage (best effort).
 - **Ask Anything:** a free-form question box for any metallurgy question, not just the
-  selected topic — Simple (on-device) or Deep (cloud Pro).
+  selected topic — Simple (on-device) or Deep (cloud).
 - **Generate diagram:** per-topic image generation via Firebase AI Logic
   (`gemini-nano-banana-2.1`). Labelled "Cloud · Imagen / Gemini image". Needs a Firebase
   config and image generation enabled on the quota project.
@@ -40,7 +54,7 @@ Submission deadline: **Mon 30 Nov 2026, 14:00 PT = Tue 1 Dec 2026, 06:00 Shangha
 - Text inference runs on the Firebase AI Logic **free tier** (Gemini Developer API backend,
   no billing) and does not need a quota account.
 - A quota account unlocks billing-required features: image generation, cloud TTS, and
-  Gemini 2.5 Pro for Deep answers. Those APIs must be enabled on the Firebase project
+  Gemini 4 Hydrogen for Deep answers. Those APIs must be enabled on the Firebase project
   before those features work live.
 - Because a quota account expires around the submission deadline, generate any images/audio
   you want to keep **now** and save them as files in the repo — do not rely on live quota
@@ -74,15 +88,16 @@ npm run lint       # oxlint (0 warnings, 0 errors)
 ```bash
 npm install -g firebase-tools
 firebase login
-firebase init hosting   # choose this folder, single-page app: yes
-firebase deploy         # → https://steeltutor.web.app
+npm run build
+firebase deploy --only hosting --project fb-ailogic26vrt-3298
+# → https://fb-ailogic26vrt-3298.web.app  (firebase.json: public dist, SPA rewrite)
 ```
 
 ## Demo video (max 3 min, English narration/subtitles)
 
 Suggested shape: 0:00–0:25 the problem (metallurgy is hard to learn from walls of text),
 0:25–1:10 on-device demo (Simple answer + quiz, show the "on-device" label),
-1:10–1:50 cloud demo (Deep Pro answer + calculator with a real number),
+1:10–1:50 cloud demo (Deep answer + calculator with a real number),
 1:50–2:30 image generation + photo analysis + Listen,
 2:30–3:00 wrap-up (12 topics, progress bar).
 Record with OBS Studio, light edit in CapCut/Clipchamp, upload to YouTube (public/unlisted).
@@ -102,7 +117,8 @@ Record with OBS Studio, light edit in CapCut/Clipchamp, upload to YouTube (publi
 
 
 Vite + React 19 + TypeScript, `firebase/ai` (Firebase AI Logic, `GoogleAIBackend`,
-`mode: "prefer_on_device"` for Nano, cloud `gemini-4-hydrogen` with `gemini-3.8-flash`
+`InferenceMode.PREFER_ON_DEVICE` for Nano with `gemini-3.8-flash` as the in-cloud fallback, and the
+response's `inferenceSource` drives the on-device/cloud label; cloud `gemini-4-hydrogen` with `gemini-3.8-flash`
 / `gemini-3.5-flash-lite` fallback for Deep, `gemini-nano-banana-2.1` for diagrams,
 `gemini-3.8-flash-tts` for Listen with browser speech-synthesis fallback). Calculators are pure TypeScript
 in `src/lib/calculators.ts`, tested by `scripts/check-calculators.ts`.

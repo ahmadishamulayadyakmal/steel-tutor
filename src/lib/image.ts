@@ -5,7 +5,7 @@
 // the repo, not regenerated on every page load — a quota account expires
 // around the submission deadline.
 import { getGenerativeModel, ResponseModality } from "firebase/ai";
-import { getAIInstance, isConfigured } from "./firebase";
+import { describeError, getAIInstance, isConfigured } from "./firebase";
 
 export interface GeneratedImage {
   dataUrl: string;
@@ -51,7 +51,7 @@ export async function generateDiagram(topicTitle: string, oneLiner: string): Pro
     }
   }
   throw new Error(
-    `Image generation is unavailable: ${lastError instanceof Error ? lastError.message : "no image was returned"}. ` +
-      "Check that image generation is enabled on the Firebase project (Sprint 3 quota) and try again.",
+    `Image generation is unavailable: ${lastError ? describeError(lastError) : "no image was returned"}. ` +
+      "No image is shown — nothing is faked. Check that image generation is enabled on the Firebase project (Sprint 3 quota).",
   );
 }

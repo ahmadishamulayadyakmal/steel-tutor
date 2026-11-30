@@ -7,22 +7,34 @@ const KEY = "steeltutor-progress-v1";
 
 export interface Progress {
   visited: string[]; // topic ids
+  completedLabs: string[]; // topic ids whose Discovery Challenge was solved
+  masteredTopics: string[]; // topic ids where quiz questions were mastered
   totalCorrect: number;
   totalAnswered: number;
+}
+
+function validTopicIds(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  const allowed = new Set(TOPICS.map((t) => t.id));
+  return Array.from(new Set(raw.filter((id): id is string => typeof id === "string" && allowed.has(id))));
 }
 
 export function loadProgress(): Progress {
   try {
     const raw = window.localStorage.getItem(KEY);
-    if (!raw) return { visited: [], totalCorrect: 0, totalAnswered: 0 };
+    if (!raw) {
+      return { visited: [], completedLabs: [], masteredTopics: [], totalCorrect: 0, totalAnswered: 0 };
+    }
     const parsed = JSON.parse(raw) as Partial<Progress>;
     return {
-      visited: Array.isArray(parsed.visited) ? parsed.visited.filter((id) => TOPICS.some((t) => t.id === id)) : [],
+      visited: validTopicIds(parsed.visited),
+      completedLabs: validTopicIds(parsed.completedLabs),
+      masteredTopics: validTopicIds(parsed.masteredTopics),
       totalCorrect: typeof parsed.totalCorrect === "number" ? parsed.totalCorrect : 0,
       totalAnswered: typeof parsed.totalAnswered === "number" ? parsed.totalAnswered : 0,
     };
   } catch {
-    return { visited: [], totalCorrect: 0, totalAnswered: 0 };
+    return { visited: [], completedLabs: [], masteredTopics: [], totalCorrect: 0, totalAnswered: 0 };
   }
 }
 
