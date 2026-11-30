@@ -7,6 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "test:calc": "node scripts/check-calculators.ts",
+    "test:progress": "node scripts/check-progress.ts",
+    "test:all": "npm run test:calc && npm run test:progress",
     "lint": "oxlint",
     "preview": "vite preview"
   },
