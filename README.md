@@ -1,11 +1,6 @@
-# SteelTutor — #BuildHybridAI 2026
+# SteelTutor
 
-A Chrome web app that teaches metallurgy with a hybrid AI design: **Gemini Nano on-device**
-for simple explanations and a quiz, **cloud Gemini 4 Hydrogen** (3.8 Flash / 3.5 Flash Lite fallback) for deeper
-explanations — all through **Firebase AI Logic**. One page, no backend, no login.
-
-Devpost draft: https://devpost.com/software/steeltutor
-Submission deadline: **Mon 30 Nov 2026, 14:00 PT = Tue 1 Dec 2026, 06:00 Shanghai**
+A Chrome web app that teaches metallurgy with simulations and quizzes. It uses Gemini Nano on-device for simple explanations and a cloud Gemini model for deeper ones, through Firebase AI Logic. One page, no backend, no login.
 
 ## What it does
 
@@ -49,29 +44,17 @@ Submission deadline: **Mon 30 Nov 2026, 14:00 PT = Tue 1 Dec 2026, 06:00 Shangha
   Demo mode never fakes a live result: image generation, photo analysis and Ask Anything
   show a clear "needs Firebase config" message instead.
 
-## Quota account (Sprint 3)
-
-- Text inference runs on the Firebase AI Logic **free tier** (Gemini Developer API backend,
-  no billing) and does not need a quota account.
-- A quota account unlocks billing-required features: image generation, cloud TTS, and
-  Gemini 4 Hydrogen for Deep answers. Those APIs must be enabled on the Firebase project
-  before those features work live.
-- Because a quota account expires around the submission deadline, generate any images/audio
-  you want to keep **now** and save them as files in the repo — do not rely on live quota
-  after the deadline.
-
 ## Setup (manual steps)
 
 1. **Chrome (desktop, Windows), v139+.** Update at `chrome://settings/help`.
 2. Enable the flag `chrome://flags/#prompt-api-for-gemini-nano-multimodal-input` → Enabled,
    restart Chrome, let Gemini Nano download once. Test in DevTools console:
    `await LanguageModel.availability()` — expect `"available"`.
-3. **Firebase Console** (the same Google account as Devpost):
+3. **Firebase Console**:
    create a project → **Firebase AI Logic** → choose **Gemini Developer API**
    (not Vertex AI) → enable **App Check** and take a debug token for localhost
    (do **not** commit the debug token) → Add a Web App and copy its config.
 4. Copy `.env.example` to `.env` and paste the web-app config values.
-5. Use a stable connection for the whole Firebase/Devpost session — do not switch networks mid-flow.
 
 ## Run it
 
@@ -93,27 +76,16 @@ firebase deploy --only hosting --project fb-ailogic26vrt-3298
 # → https://fb-ailogic26vrt-3298.web.app  (firebase.json: public dist, SPA rewrite)
 ```
 
-## Demo video (max 3 min, English narration/subtitles)
+## Limits
 
-Suggested shape: 0:00–0:25 the problem (metallurgy is hard to learn from walls of text),
-0:25–1:10 on-device demo (Simple answer + quiz, show the "on-device" label),
-1:10–1:50 cloud demo (Deep answer + calculator with a real number),
-1:50–2:30 image generation + photo analysis + Listen,
-2:30–3:00 wrap-up (12 topics, progress bar).
-Record with OBS Studio, light edit in CapCut/Clipchamp, upload to YouTube (public/unlisted).
-
-## Repo checklist for Devpost
-
-- [ ] Public GitHub repo with this code + README
-- [ ] `LICENSE` (MIT) in the repo, linked from About
-- [ ] Deployed URL in the submission (Firebase Hosting)
-- [ ] Demo video link (< 3 min) in the submission
-- [ ] Project Story / testing instructions pasted (see `SUBMISSION.md`)
-- [ ] Hit **Submit** before Tue 1 Dec 2026, 06:00 Shanghai — a draft is not a submission
+- Cloud model names in `src/lib/firebase.ts`, `image.ts` and `tts.ts` are configuration. They were not checked against the current Google model list.
+- Cloud features need a Firebase project with AI Logic enabled; image generation and cloud TTS also need billing. Without a Firebase config the app falls back to bundled text.
+- Gemini Nano needs desktop Chrome v139+ with the Prompt API flag enabled.
+- Calculators are checked by `npm run test:calc` (8 checks). The AI answers are not tested.
+- Live deployment and App Check were not verified as part of this documentation pass.
 
 ## Tech
 
-> Note (27 Nov 2026): Gemini 2.5 models are deprecated/shut down — this project uses current models only (see below).
 
 
 Vite + React 19 + TypeScript, `firebase/ai` (Firebase AI Logic, `GoogleAIBackend`,
