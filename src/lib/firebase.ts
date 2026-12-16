@@ -1,6 +1,6 @@
 // Firebase AI Logic wiring for SteelTutor (#BuildHybridAI 2026).
 //
-// Hybrid design (the hackathon's point):
+// Hybrid design:
 //  - "Simple" explanations prefer on-device Gemini Nano (InferenceMode.PREFER_ON_DEVICE).
 //    Runs in Chrome desktop with the Prompt API enabled; no billing. If Nano is not
 //    available the SDK falls back to cloud Gemini 3.8 Flash — and the UI says so,
